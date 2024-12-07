@@ -1,0 +1,36 @@
+﻿using System;
+using System.Runtime.InteropServices;
+
+public static class User32
+{
+    public const string DLL_NAME = "user32.dll";
+
+    [DllImport(DLL_NAME)]
+    public static extern IntPtr GetActiveWindow();
+
+    [DllImport(DLL_NAME)]
+    public static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
+
+    [DllImport(DLL_NAME)]
+    public static extern int GetWindowLong(IntPtr hWnd, int nIndex);
+
+    [DllImport(DLL_NAME)]
+    public static extern bool SetWindowPos(
+        IntPtr hWnd,
+        IntPtr hWndInsertAfter,
+        int x,
+        int y,
+        int cx,
+        int cy,
+        uint uFlags
+    );
+
+    public const int GWL_EXSTYLE = -20;
+    public const int GWL_STYLE = -16;
+
+    public const int WS_EX_LAYERED = 0x80000;
+    public const int WS_EX_TRANSPARENT = 0x20;
+    public const int WS_EX_TOOLWINDOW = 0x80;
+
+    public const int HWND_TOPMOST = -1;
+}

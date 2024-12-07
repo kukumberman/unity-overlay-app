@@ -1,0 +1,92 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public class OverlayBehaviour : MonoBehaviour
+{
+    [SerializeField]
+    private Text _txt;
+
+    private Overlay _overlay;
+
+    private PointerEventData _pointerEventData = null;
+    private readonly List<RaycastResult> _resultAppendList = new();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
+    public static void Foo()
+    {
+        Debug.Log("BeforeSplashScreen");
+
+        Application.runInBackground = true;
+    }
+
+    private void Start()
+    {
+        if (!Application.isEditor)
+        {
+            Change();
+        }
+
+        _pointerEventData = new PointerEventData(null);
+    }
+
+    private void Change()
+    {
+        var hWnd = User32.GetActiveWindow();
+
+        var margins = new Dwmapi.Margins { cxLeftWidth = -1 };
+        Dwmapi.DwmExtendFrameIntoClientArea(hWnd, ref margins);
+
+        var exStyle = User32.GetWindowLong(hWnd, User32.GWL_EXSTYLE);
+        exStyle |= User32.WS_EX_LAYERED;
+        exStyle |= User32.WS_EX_TRANSPARENT;
+
+        User32.SetWindowLong(hWnd, User32.GWL_EXSTYLE, exStyle);
+
+        User32.SetWindowPos(hWnd, new IntPtr(User32.HWND_TOPMOST), 0, 0, 0, 0, 0);
+
+        _overlay = new Overlay(hWnd);
+
+        _overlay.VisibleInTaskbar(false);
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.ExitPlaymode();
+#else
+            Application.Quit();
+#endif
+        }
+
+        // Dima: always returns false if app is not focused
+        // because of UnityEngine.EventSystems.StandaloneInputModule.ShouldIgnoreEventsOnNoFocus
+
+        var hasInteraction = EventSystem.current.IsPointerOverGameObject();
+
+        if (_pointerEventData != null)
+        {
+            _pointerEventData.position = Input.mousePosition;
+
+            _resultAppendList.Clear();
+
+            EventSystem.current.RaycastAll(_pointerEventData, _resultAppendList);
+
+            hasInteraction = _resultAppendList.Count > 0;
+        }
+
+        if (_txt != null)
+        {
+            _txt.text = $"{Time.frameCount} {hasInteraction}";
+        }
+
+        if (_overlay != null)
+        {
+            _overlay.SetClickthrough(!hasInteraction);
+        }
+    }
+}
