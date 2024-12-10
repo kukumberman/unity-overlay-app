@@ -9,7 +9,11 @@ public class OverlayBehaviour : MonoBehaviour
     [SerializeField]
     private Text _txt;
 
+    [SerializeField]
+    private Texture2D _trayIconTexture;
+
     private Overlay _overlay;
+    private Tray _tray;
 
     private PointerEventData _pointerEventData = null;
     private readonly List<RaycastResult> _resultAppendList = new();
@@ -50,17 +54,40 @@ public class OverlayBehaviour : MonoBehaviour
         _overlay = new Overlay(hWnd);
 
         _overlay.VisibleInTaskbar(false);
+
+        _tray = new Tray(hWnd);
+        _tray.InitTray(
+            "Click me",
+            _trayIconTexture,
+            new Tray.MenuItem[]
+            {
+                new()
+                {
+                    buttonText = "Exit",
+                    callback = (object sender, EventArgs e) =>
+                    {
+                        Shutdown();
+                    }
+                },
+                new Tray.MenuItem() { separator = true },
+                new Tray.MenuItem("Exit 2", Shutdown),
+            }
+        );
     }
 
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.ExitPlaymode();
-#else
-            Application.Quit();
-#endif
+            Shutdown();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            if (_tray != null)
+            {
+                _tray.TriggerBalloonTip("KeyDown", "Space was Pressed!");
+            }
         }
 
         // Dima: always returns false if app is not focused
@@ -88,5 +115,22 @@ public class OverlayBehaviour : MonoBehaviour
         {
             _overlay.SetClickthrough(!hasInteraction);
         }
+    }
+
+    private void OnApplicationQuit()
+    {
+        if (_tray != null)
+        {
+            _tray.Dispose();
+        }
+    }
+
+    private void Shutdown()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.ExitPlaymode();
+#else
+        Application.Quit();
+#endif
     }
 }
