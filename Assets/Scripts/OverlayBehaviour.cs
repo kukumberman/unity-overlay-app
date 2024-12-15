@@ -10,6 +10,9 @@ public class OverlayBehaviour : MonoBehaviour
     private Text _txt;
 
     [SerializeField]
+    private Text _txtDropFiles;
+
+    [SerializeField]
     private RectTransform _safeArea;
 
     [SerializeField]
@@ -104,12 +107,36 @@ public class OverlayBehaviour : MonoBehaviour
 
     private void DragAndDrop_DragDrop(List<string> files, POINT point)
     {
-        Debug.Log(point.ToString());
-        Debug.Log(files.Count);
-        foreach (var item in files)
+        var sb = new System.Text.StringBuilder();
+
+        var fmt = "{0}: {1}";
+
+        for (int i = 0; i < files.Count; i++)
         {
-            Debug.Log(item);
+            string item = files[i];
+            sb.AppendLine(string.Format(fmt, i + 1, item));
         }
+
+        var text = sb.ToString();
+
+        if (_txtDropFiles != null)
+        {
+            var container = _txtDropFiles.rectTransform;
+
+            TextGenerator textGen = new TextGenerator();
+            TextGenerationSettings generationSettings = _txtDropFiles.GetGenerationSettings(
+                container.rect.size
+            );
+
+            float width = textGen.GetPreferredWidth(text, generationSettings);
+            float height = textGen.GetPreferredHeight(text, generationSettings);
+
+            container.sizeDelta = new Vector2(width, height);
+
+            _txtDropFiles.text = text;
+        }
+
+        Debug.Log(text);
     }
 
     private void Update()
