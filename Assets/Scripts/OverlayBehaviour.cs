@@ -80,7 +80,7 @@ public class OverlayBehaviour : MonoBehaviour
 
         _tray = new Tray(hWnd);
         _tray.InitTray(
-            "Click me",
+            Application.productName,
             _trayIconTexture,
             new Tray.MenuItem[]
             {
