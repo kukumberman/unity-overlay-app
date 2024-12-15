@@ -226,6 +226,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!224 &1666095982 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1887885869169550963, guid: 28296ba3227cc274aaa082c188237d1e, type: 3}
+  m_PrefabInstance: {fileID: 2815499285307417438}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2011589413
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,6 +261,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _txt: {fileID: 940316202}
+  _safeArea: {fileID: 1666095982}
   _trayIconTexture: {fileID: 2800000, guid: 8258baf144892494bb7b7bbb0283787d, type: 3}
 --- !u!4 &2011589415
 Transform:

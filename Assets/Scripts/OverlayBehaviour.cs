@@ -10,6 +10,9 @@ public class OverlayBehaviour : MonoBehaviour
     private Text _txt;
 
     [SerializeField]
+    private RectTransform _safeArea;
+
+    [SerializeField]
     private Texture2D _trayIconTexture;
 
     private Overlay _overlay;
@@ -25,6 +28,25 @@ public class OverlayBehaviour : MonoBehaviour
         Debug.Log("BeforeSplashScreen");
 
         Application.runInBackground = true;
+
+        var display = Screen.mainWindowDisplayInfo;
+        //Debug.Log(display.name);
+        //Debug.Log(display.width);
+        //Debug.Log(display.height);
+        //Debug.Log(display.refreshRate);
+        //Debug.Log(display.workArea);
+
+        Screen.SetResolution(display.width, display.height, true);
+    }
+
+    private void OnEnable()
+    {
+        ScreenUtility.OnScreenResolutionChanged += ScreenUtility_OnScreenResolutionChanged;
+    }
+
+    private void OnDisable()
+    {
+        ScreenUtility.OnScreenResolutionChanged -= ScreenUtility_OnScreenResolutionChanged;
     }
 
     private void Start()
@@ -130,6 +152,8 @@ public class OverlayBehaviour : MonoBehaviour
         {
             _overlay.SetClickthrough(!hasInteraction);
         }
+
+        ScreenUtility.ProcessUpdate();
     }
 
     private void OnApplicationQuit()
@@ -153,5 +177,18 @@ public class OverlayBehaviour : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    private void ScreenUtility_OnScreenResolutionChanged()
+    {
+        AdjustWorkingArea();
+    }
+
+    private void AdjustWorkingArea()
+    {
+        if (_safeArea != null)
+        {
+            ScreenUtility.AdjustWorkingArea(_safeArea);
+        }
     }
 }

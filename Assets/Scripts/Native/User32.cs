@@ -44,6 +44,20 @@ public static class User32
     [DllImport(DLL_NAME)]
     public static extern bool UnhookWindowsHookEx(IntPtr hhk);
 
+    [DllImport(DLL_NAME)]
+    public static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+
+    [DllImport(DLL_NAME)]
+    public static extern IntPtr FindWindowEx(
+        IntPtr hWndParent,
+        IntPtr hWndChildAfter,
+        string lpszClass,
+        string lpszWindow
+    );
+
+    [DllImport(DLL_NAME)]
+    public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+
     public const int GWL_EXSTYLE = -20;
     public const int GWL_STYLE = -16;
 
