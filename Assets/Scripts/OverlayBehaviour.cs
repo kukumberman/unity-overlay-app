@@ -14,6 +14,7 @@ public class OverlayBehaviour : MonoBehaviour
 
     private Overlay _overlay;
     private Tray _tray;
+    private ExternalDragAndDrop _dragAndDrop;
 
     private PointerEventData _pointerEventData = null;
     private readonly List<RaycastResult> _resultAppendList = new();
@@ -40,7 +41,7 @@ public class OverlayBehaviour : MonoBehaviour
     {
         var hWnd = User32.GetActiveWindow();
 
-        var margins = new Dwmapi.Margins { cxLeftWidth = -1 };
+        var margins = new MARGINS { cxLeftWidth = -1 };
         Dwmapi.DwmExtendFrameIntoClientArea(hWnd, ref margins);
 
         var exStyle = User32.GetWindowLong(hWnd, User32.GWL_EXSTYLE);
@@ -73,6 +74,20 @@ public class OverlayBehaviour : MonoBehaviour
                 new Tray.MenuItem("Exit 2", Shutdown),
             }
         );
+
+        _dragAndDrop = new ExternalDragAndDrop(hWnd);
+        _dragAndDrop.InstallHook();
+        _dragAndDrop.DragDrop += DragAndDrop_DragDrop;
+    }
+
+    private void DragAndDrop_DragDrop(List<string> files, POINT point)
+    {
+        Debug.Log(point.ToString());
+        Debug.Log(files.Count);
+        foreach (var item in files)
+        {
+            Debug.Log(item);
+        }
     }
 
     private void Update()
@@ -122,6 +137,12 @@ public class OverlayBehaviour : MonoBehaviour
         if (_tray != null)
         {
             _tray.Dispose();
+        }
+
+        if (_dragAndDrop != null)
+        {
+            _dragAndDrop.UninstallHook();
+            _dragAndDrop.DragDrop -= DragAndDrop_DragDrop;
         }
     }
 

@@ -25,6 +25,25 @@ public static class User32
         uint uFlags
     );
 
+    [DllImport(DLL_NAME)]
+    public static extern IntPtr SetWindowsHookEx(
+        int idHook,
+        HOOKPROC lpfn,
+        IntPtr hmod,
+        uint dwThreadId
+    );
+
+    [DllImport(DLL_NAME)]
+    public static extern IntPtr CallNextHookEx(
+        IntPtr hhk,
+        int nCode,
+        IntPtr wParam,
+        ref IntPtr lParam
+    );
+
+    [DllImport(DLL_NAME)]
+    public static extern bool UnhookWindowsHookEx(IntPtr hhk);
+
     public const int GWL_EXSTYLE = -20;
     public const int GWL_STYLE = -16;
 
@@ -33,4 +52,8 @@ public static class User32
     public const int WS_EX_TOOLWINDOW = 0x80;
 
     public const int HWND_TOPMOST = -1;
+
+    public const int WH_GETMESSAGE = 3;
+
+    public delegate IntPtr HOOKPROC(int code, IntPtr wParam, IntPtr lParam);
 }
