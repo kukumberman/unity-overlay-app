@@ -25,6 +25,10 @@ public class OverlayBehaviour : MonoBehaviour
     private PointerEventData _pointerEventData = null;
     private readonly List<RaycastResult> _resultAppendList = new();
 
+    OleDropTarget _dropTarget = null;
+
+    private IntPtr hWnd = IntPtr.Zero;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
     public static void Foo()
     {
@@ -60,6 +64,15 @@ public class OverlayBehaviour : MonoBehaviour
         }
 
         _pointerEventData = new PointerEventData(null);
+    }
+
+    private void OnDestroy()
+    {
+        if (hWnd != IntPtr.Zero)
+        {
+            var result = Ole32.RevokeDragDrop(hWnd);
+            Debug.Log(result.ToString("X"));
+        }
     }
 
     private void Change()
@@ -103,6 +116,61 @@ public class OverlayBehaviour : MonoBehaviour
         _dragAndDrop = new ExternalDragAndDrop(hWnd);
         _dragAndDrop.InstallHook();
         _dragAndDrop.DragDrop += DragAndDrop_DragDrop;
+
+        RegisterOleFileDrop();
+    }
+
+    private void RegisterOleFileDrop()
+    {
+        hWnd = User32.GetActiveWindow();
+
+        _dropTarget = new OleDropTarget();
+        _dropTarget.DragEnter += DragEnter;
+        _dropTarget.DragLeave += DragLeave;
+        _dropTarget.DragDrop += DragDrop;
+        _dropTarget.DragOver += DragOver;
+
+        // https://learn.microsoft.com/ru-ru/windows/win32/com/com-error-codes-1
+        const uint DRAGDROP_E_INVALIDHWND = 0x80040102;
+
+        Debug.Log("OleInitialize");
+        var result = Ole32.OleInitialize(IntPtr.Zero);
+        Debug.Log(result.ToString("X"));
+        // S_FALSE 0x00000001
+
+        Debug.Log("RegisterDragDrop");
+        result = Ole32.RegisterDragDrop(hWnd, _dropTarget);
+        Debug.Log(result.ToString("X"));
+        // S_OK 0x00000000
+
+        if (result == DRAGDROP_E_INVALIDHWND)
+        {
+            Debug.Log("DRAGDROP_E_INVALIDHWND");
+        }
+    }
+
+    private void DragEnter(object sender, MyDragEventArgs e)
+    {
+        Debug.LogError("DragEnter");
+
+        e.Effect = DROPEFFECT.DROPEFFECT_MOVE;
+    }
+
+    private void DragLeave(object sender, EventArgs e)
+    {
+        Debug.LogError("DragLeave");
+    }
+
+    private void DragDrop(object sender, MyDragEventArgs e)
+    {
+        Debug.LogError("DragDrop");
+
+        Debug.Log(e.Data.GetType()); // System.__ComObject
+    }
+
+    private void DragOver(object sender, MyDragEventArgs e)
+    {
+        //Debug.Log("DragOver");
     }
 
     private void DragAndDrop_DragDrop(List<string> files, POINT point)
