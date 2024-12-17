@@ -85,24 +85,12 @@ public class OverlayBehaviour : MonoBehaviour
 
         //_overlay.VisibleInTaskbar(false);
 
+        TrayItems.ExitButton.Click += ExitButton_Click;
+        TrayItems.Checkbox.CheckedChanged += Checkbox_CheckedChanged;
+
         _tray = new Tray(hWnd);
-        _tray.InitTray(
-            Application.productName,
-            _trayIconTexture,
-            new Tray.MenuItem[]
-            {
-                new()
-                {
-                    buttonText = "Exit",
-                    callback = (object sender, EventArgs e) =>
-                    {
-                        Shutdown();
-                    }
-                },
-                new Tray.MenuItem() { separator = true },
-                new Tray.MenuItem("Exit 2", Shutdown),
-            }
-        );
+        _tray.InitTray(Application.productName, _trayIconTexture);
+        _tray.SetupItems(TrayItems.Collection);
 
         //_dragAndDrop = new ExternalDragAndDrop(hWnd);
         //_dragAndDrop.InstallHook();
@@ -111,6 +99,17 @@ public class OverlayBehaviour : MonoBehaviour
         PrintHWND(hWnd);
 
         DragDropVersion1.Initialize(hWnd);
+    }
+
+    private void Checkbox_CheckedChanged(object sender, EventArgs e)
+    {
+        var target = sender as System.Windows.Forms.ToolStripMenuItem;
+        Debug.Log(target.Checked);
+    }
+
+    private void ExitButton_Click(object sender, EventArgs e)
+    {
+        Shutdown();
     }
 
     private static void PrintHWND(IntPtr hwnd)

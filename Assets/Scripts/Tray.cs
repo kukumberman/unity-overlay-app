@@ -3,14 +3,17 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using UnityEngine;
+using Font = System.Drawing.Font;
+using FontStyle = System.Drawing.FontStyle;
 
 public class Tray : IDisposable
 {
+    public static Font s_Font = new Font("Segoe UI", 9, FontStyle.Regular, GraphicsUnit.Point);
+
     private IntPtr _hwnd;
 
     private NotifyIcon _notifyIcon;
     private ContextMenuStrip _contextMenu;
-    private ToolStripItem[] _menuItems;
 
     public struct MenuItem
     {
@@ -38,7 +41,7 @@ public class Tray : IDisposable
         _hwnd = hWnd;
     }
 
-    public void InitTray(string iconText, Texture2D iconTexture, MenuItem[] menuButtons)
+    public void InitTray(string iconText, Texture2D iconTexture)
     {
         var icon =
             iconTexture != null && iconTexture.isReadable
@@ -46,6 +49,9 @@ public class Tray : IDisposable
                 : GetPlaceholderIcon();
 
         _contextMenu = new ContextMenuStrip();
+        _contextMenu.AutoSize = true;
+        _contextMenu.Font = s_Font;
+        _contextMenu.ShowItemToolTips = true;
 
         _notifyIcon = new NotifyIcon();
         _notifyIcon.Text = iconText;
@@ -53,36 +59,15 @@ public class Tray : IDisposable
         _notifyIcon.ContextMenuStrip = _contextMenu;
         _notifyIcon.MouseDoubleClick += NotifyIcon_MouseDoubleClick;
         _notifyIcon.Visible = true;
+    }
 
+    public void SetupItems(ToolStripItem[] items)
+    {
         _contextMenu.SuspendLayout();
 
-        if (menuButtons != null)
-        {
-            _menuItems = new ToolStripItem[menuButtons.Length];
-
-            for (int i = 0; i < _menuItems.Length; i++)
-            {
-                if (menuButtons[i].separator)
-                {
-                    _menuItems[i] = new ToolStripSeparator();
-                    continue;
-                }
-
-                var item = new ToolStripMenuItem();
-
-                item.AutoSize = true;
-                item.Text = menuButtons[i].buttonText;
-                item.Click += menuButtons[i].callback;
-
-                _menuItems[i] = item;
-            }
-        }
-
-        if (_menuItems != null)
-        {
-            _contextMenu.Items.AddRange(_menuItems);
-            _contextMenu.AutoSize = true;
-        }
+        _contextMenu.Items.Clear();
+        _contextMenu.Items.AddRange(items);
+        _contextMenu.AutoSize = true;
 
         _contextMenu.ResumeLayout(false);
     }
@@ -115,14 +100,6 @@ public class Tray : IDisposable
         if (_contextMenu != null)
         {
             _contextMenu.Dispose();
-        }
-
-        if (_menuItems != null)
-        {
-            foreach (var item in _menuItems)
-            {
-                item.Dispose();
-            }
         }
 
         _hwnd = IntPtr.Zero;
