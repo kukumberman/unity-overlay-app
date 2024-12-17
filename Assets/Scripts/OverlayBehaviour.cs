@@ -25,8 +25,6 @@ public class OverlayBehaviour : MonoBehaviour
     private PointerEventData _pointerEventData = null;
     private readonly List<RaycastResult> _resultAppendList = new();
 
-    OleDropTarget _dropTarget = null;
-
     private IntPtr hWnd = IntPtr.Zero;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
@@ -44,6 +42,8 @@ public class OverlayBehaviour : MonoBehaviour
         //Debug.Log(display.workArea);
 
         Screen.SetResolution(display.width, display.height, true);
+
+        Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
     }
 
     private void OnEnable()
@@ -66,33 +66,24 @@ public class OverlayBehaviour : MonoBehaviour
         _pointerEventData = new PointerEventData(null);
     }
 
-    private void OnDestroy()
-    {
-        if (hWnd != IntPtr.Zero)
-        {
-            var result = Ole32.RevokeDragDrop(hWnd);
-            Debug.Log(result.ToString("X"));
-        }
-    }
-
     private void Change()
     {
-        var hWnd = User32.GetActiveWindow();
+        hWnd = User32.GetActiveWindow();
 
         var margins = new MARGINS { cxLeftWidth = -1 };
-        Dwmapi.DwmExtendFrameIntoClientArea(hWnd, ref margins);
+        //Dwmapi.DwmExtendFrameIntoClientArea(hWnd, ref margins);
 
         var exStyle = User32.GetWindowLong(hWnd, User32.GWL_EXSTYLE);
         exStyle |= User32.WS_EX_LAYERED;
         exStyle |= User32.WS_EX_TRANSPARENT;
 
-        User32.SetWindowLong(hWnd, User32.GWL_EXSTYLE, exStyle);
+        //User32.SetWindowLong(hWnd, User32.GWL_EXSTYLE, exStyle);
 
-        User32.SetWindowPos(hWnd, new IntPtr(User32.HWND_TOPMOST), 0, 0, 0, 0, 0);
+        //User32.SetWindowPos(hWnd, new IntPtr(User32.HWND_TOPMOST), 0, 0, 0, 0, 0);
 
         _overlay = new Overlay(hWnd);
 
-        _overlay.VisibleInTaskbar(false);
+        //_overlay.VisibleInTaskbar(false);
 
         _tray = new Tray(hWnd);
         _tray.InitTray(
@@ -113,64 +104,19 @@ public class OverlayBehaviour : MonoBehaviour
             }
         );
 
-        _dragAndDrop = new ExternalDragAndDrop(hWnd);
-        _dragAndDrop.InstallHook();
-        _dragAndDrop.DragDrop += DragAndDrop_DragDrop;
+        //_dragAndDrop = new ExternalDragAndDrop(hWnd);
+        //_dragAndDrop.InstallHook();
+        //_dragAndDrop.DragDrop += DragAndDrop_DragDrop;
 
-        RegisterOleFileDrop();
+        PrintHWND(hWnd);
+
+        DragDropVersion1.Initialize(hWnd);
     }
 
-    private void RegisterOleFileDrop()
+    private static void PrintHWND(IntPtr hwnd)
     {
-        hWnd = User32.GetActiveWindow();
-
-        _dropTarget = new OleDropTarget();
-        _dropTarget.DragEnter += DragEnter;
-        _dropTarget.DragLeave += DragLeave;
-        _dropTarget.DragDrop += DragDrop;
-        _dropTarget.DragOver += DragOver;
-
-        // https://learn.microsoft.com/ru-ru/windows/win32/com/com-error-codes-1
-        const uint DRAGDROP_E_INVALIDHWND = 0x80040102;
-
-        Debug.Log("OleInitialize");
-        var result = Ole32.OleInitialize(IntPtr.Zero);
-        Debug.Log(result.ToString("X"));
-        // S_FALSE 0x00000001
-
-        Debug.Log("RegisterDragDrop");
-        result = Ole32.RegisterDragDrop(hWnd, _dropTarget);
-        Debug.Log(result.ToString("X"));
-        // S_OK 0x00000000
-
-        if (result == DRAGDROP_E_INVALIDHWND)
-        {
-            Debug.Log("DRAGDROP_E_INVALIDHWND");
-        }
-    }
-
-    private void DragEnter(object sender, MyDragEventArgs e)
-    {
-        Debug.LogError("DragEnter");
-
-        e.Effect = DROPEFFECT.DROPEFFECT_MOVE;
-    }
-
-    private void DragLeave(object sender, EventArgs e)
-    {
-        Debug.LogError("DragLeave");
-    }
-
-    private void DragDrop(object sender, MyDragEventArgs e)
-    {
-        Debug.LogError("DragDrop");
-
-        Debug.Log(e.Data.GetType()); // System.__ComObject
-    }
-
-    private void DragOver(object sender, MyDragEventArgs e)
-    {
-        //Debug.Log("DragOver");
+        Debug.LogFormat("HWND: {0}", hwnd);
+        Debug.LogFormat("WindowText: {0}", User32.GetWindowText(hwnd));
     }
 
     private void DragAndDrop_DragDrop(List<string> files, POINT point)

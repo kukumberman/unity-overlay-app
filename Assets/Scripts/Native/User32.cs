@@ -9,6 +9,9 @@ public static class User32
     public static extern IntPtr GetActiveWindow();
 
     [DllImport(DLL_NAME)]
+    public static extern IntPtr GetForegroundWindow();
+
+    [DllImport(DLL_NAME)]
     public static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
 
     [DllImport(DLL_NAME)]
@@ -57,6 +60,24 @@ public static class User32
 
     [DllImport(DLL_NAME)]
     public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+
+    [DllImport(DLL_NAME)]
+    public static extern int GetWindowTextLength(IntPtr hWnd);
+
+    [DllImport(DLL_NAME, CharSet = CharSet.Unicode)]
+    public static extern int GetWindowText(
+        IntPtr hWnd,
+        System.Text.StringBuilder lpString,
+        int nMaxCount
+    );
+
+    public static string GetWindowText(IntPtr hWnd)
+    {
+        int length = GetWindowTextLength(hWnd) + 2;
+        var sb = new System.Text.StringBuilder(length);
+        int count = GetWindowText(hWnd, sb, length);
+        return sb.ToString(0, count);
+    }
 
     public const int GWL_EXSTYLE = -20;
     public const int GWL_STYLE = -16;
