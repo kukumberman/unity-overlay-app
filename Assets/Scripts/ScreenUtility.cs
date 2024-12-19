@@ -6,6 +6,7 @@ public static class ScreenUtility
     public static event Action OnScreenResolutionChanged;
 
     private static Vector2Int s_ScreenSize;
+    private static Vector2Int s_DisplaySize;
 
     public static void ProcessUpdate()
     {
@@ -16,6 +17,10 @@ public static class ScreenUtility
         {
             s_ScreenSize.x = width;
             s_ScreenSize.y = heigth;
+
+            var display = Screen.mainWindowDisplayInfo;
+            s_DisplaySize.x = display.width;
+            s_DisplaySize.y = display.height;
 
             OnScreenResolutionChanged?.Invoke();
         }
@@ -37,7 +42,7 @@ public static class ScreenUtility
 
         var taskbarRect = nativeRect.ToUnityRectInt();
 
-        var rect = new RectInt
+        var rect = new Rect
         {
             x = taskbarRect.x,
             y = 0,
@@ -54,14 +59,13 @@ public static class ScreenUtility
         //var rect = new RectInt(50, 50, 1280, 720);
         //AdjustWorkingArea(rectTransform, rect, true);
 
-        AdjustWorkingArea(rectTransform, Screen.mainWindowDisplayInfo.workArea, true);
+        var rectInt = Screen.mainWindowDisplayInfo.workArea;
+        var rect = new Rect(rectInt.position, rectInt.size);
+        rect = ScreenToClient(rect);
+        AdjustWorkingArea(rectTransform, rect, true);
     }
 
-    public static void AdjustWorkingArea(
-        RectTransform rectTransform,
-        RectInt rect,
-        bool startsAtTop
-    )
+    public static void AdjustWorkingArea(RectTransform rectTransform, Rect rect, bool startsAtTop)
     {
         Vector2 anchorMin = rect.position;
         Vector2 anchorMax = rect.position + rect.size;
@@ -87,5 +91,26 @@ public static class ScreenUtility
 
         rectTransform.anchorMin = anchorMin;
         rectTransform.anchorMax = anchorMax;
+    }
+
+    private static Rect ScreenToClient(Rect rect)
+    {
+        var min = ScreenToClient(rect.min);
+        var max = ScreenToClient(rect.max);
+
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+    }
+
+    private static Vector2 ScreenToClient(Vector2 point)
+    {
+        var result = Vector2.zero;
+
+        var x01 = Mathf.InverseLerp(0, s_DisplaySize.x, point.x);
+        var y01 = Mathf.InverseLerp(0, s_DisplaySize.y, point.y);
+
+        result.x = Mathf.Lerp(0, Screen.width, x01);
+        result.y = Mathf.Lerp(0, Screen.height, y01);
+
+        return result;
     }
 }
