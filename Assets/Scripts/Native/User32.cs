@@ -59,6 +59,24 @@ public static class User32
     );
 
     [DllImport(DLL_NAME)]
+    public static extern bool IsWindow(IntPtr hWnd);
+
+    [DllImport(DLL_NAME)]
+    public static extern bool IsWindowVisible(IntPtr hWnd);
+
+    [DllImport(DLL_NAME)]
+    public static extern bool IsIconic(IntPtr hWnd);
+
+    [DllImport(DLL_NAME)]
+    public static extern bool IsZoomed(IntPtr hWnd);
+
+    [DllImport(DLL_NAME)]
+    public static extern bool EnumWindows(WNDENUMPROC lpEnumFunc, IntPtr lParam);
+
+    [DllImport(DLL_NAME)]
+    public static extern int GetWindowThreadProcessId(IntPtr hWnd, out IntPtr lpdwProcessId);
+
+    [DllImport(DLL_NAME)]
     public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
 
     [DllImport(DLL_NAME)]
@@ -86,9 +104,12 @@ public static class User32
     public const int WS_EX_TRANSPARENT = 0x20;
     public const int WS_EX_TOOLWINDOW = 0x80;
 
+    public const int WS_DISABLED = 0x08000000;
+
     public const int HWND_TOPMOST = -1;
 
     public const int WH_GETMESSAGE = 3;
 
     public delegate IntPtr HOOKPROC(int code, IntPtr wParam, IntPtr lParam);
+    public delegate bool WNDENUMPROC(IntPtr hwnd, IntPtr lParam);
 }

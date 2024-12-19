@@ -43,7 +43,7 @@ public class OverlayBehaviour : MonoBehaviour
 
         Screen.SetResolution(display.width, display.height, true);
 
-        Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
+        //Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
     }
 
     private void OnEnable()
@@ -71,15 +71,15 @@ public class OverlayBehaviour : MonoBehaviour
         hWnd = User32.GetActiveWindow();
 
         var margins = new MARGINS { cxLeftWidth = -1 };
-        //Dwmapi.DwmExtendFrameIntoClientArea(hWnd, ref margins);
+        Dwmapi.DwmExtendFrameIntoClientArea(hWnd, ref margins);
 
         var exStyle = User32.GetWindowLong(hWnd, User32.GWL_EXSTYLE);
         exStyle |= User32.WS_EX_LAYERED;
         exStyle |= User32.WS_EX_TRANSPARENT;
 
-        //User32.SetWindowLong(hWnd, User32.GWL_EXSTYLE, exStyle);
+        User32.SetWindowLong(hWnd, User32.GWL_EXSTYLE, exStyle);
 
-        //User32.SetWindowPos(hWnd, new IntPtr(User32.HWND_TOPMOST), 0, 0, 0, 0, 0);
+        User32.SetWindowPos(hWnd, new IntPtr(User32.HWND_TOPMOST), 0, 0, 0, 0, 0);
 
         _overlay = new Overlay(hWnd);
 

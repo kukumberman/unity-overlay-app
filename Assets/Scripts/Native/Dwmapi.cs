@@ -7,4 +7,15 @@ public static class Dwmapi
 
     [DllImport(DLL_NAME)]
     public static extern uint DwmExtendFrameIntoClientArea(IntPtr hWnd, ref MARGINS margins);
+
+    [DllImport(DLL_NAME)]
+    public static extern int DwmGetWindowAttribute(
+        IntPtr hwnd,
+        int dwAttribute,
+        out int pvAttribute,
+        int cbAttribute
+    );
+
+    public const int DWMWA_CLOAKED = 14;
+    public const int DWM_CLOAKED_SHELL = 2;
 }
