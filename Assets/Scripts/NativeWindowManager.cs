@@ -3,7 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
-public static class NativeWindowManager
+public interface INativeWindowManager
+{
+    IReadOnlyList<WindowDescription> GetWindows();
+}
+
+public sealed class NativeWindowManagerWin32 : INativeWindowManager
 {
     private static readonly int s_InitialCapacity = 16;
 
@@ -16,12 +21,12 @@ public static class NativeWindowManager
 
     public static IntPtr CurrentWindowHandle => s_CurrentWindowHandle;
 
-    public static void Initialize()
+    public NativeWindowManagerWin32()
     {
-        s_CurrentWindowHandle = FindCurrentWindow();
+        s_CurrentWindowHandle = User32.FindWindow("UnityWndClass", Application.productName);
     }
 
-    public static IReadOnlyList<WindowDescription> GetWindows()
+    public IReadOnlyList<WindowDescription> GetWindows()
     {
         s_HwndList.Clear();
 
@@ -122,10 +127,15 @@ public static class NativeWindowManager
 
         return true;
     }
+}
 
-    private static IntPtr FindCurrentWindow()
+public sealed class NativeWindowManagerUnsupportedPlatform : INativeWindowManager
+{
+    private static IReadOnlyList<WindowDescription> s_List = new List<WindowDescription>();
+
+    public IReadOnlyList<WindowDescription> GetWindows()
     {
-        return User32.FindWindow("UnityWndClass", Application.productName);
+        return s_List;
     }
 }
 

@@ -43,6 +43,7 @@ public class Bullshit : MonoBehaviour
     [SerializeField]
     private RectTransform _debugOriginTopLeft;
 
+    private INativeWindowManager _windowManager;
     private Rect _gameViewRect;
     private IReadOnlyList<WindowDescription> _windows;
     private ObjectPool<WindowColliderComponent> _objectPool;
@@ -77,7 +78,11 @@ public class Bullshit : MonoBehaviour
 
         _camera = Camera.main;
 
-        NativeWindowManager.Initialize();
+#if UNITY_STANDALONE_WIN
+        _windowManager = new NativeWindowManagerWin32();
+#else
+        _windowManager = new NativeWindowManagerUnsupportedPlatform();
+#endif
     }
 
     private void Update()
@@ -91,7 +96,7 @@ public class Bullshit : MonoBehaviour
 
         _gameViewRect = GetWindowRect();
 
-        _windows = NativeWindowManager.GetWindows();
+        _windows = _windowManager.GetWindows();
 
 #if UNITY_EDITOR
         if (_debugOriginTopLeft != null)
