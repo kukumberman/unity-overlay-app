@@ -114,7 +114,7 @@ public class OverlayWin32 : IOverlay
         {
             var exStyle = GetExtendedStyle();
 
-            var flag = (exStyle & User32.WS_EX_TOOLWINDOW) != 0;
+            var flag = (exStyle & User32.WS_EX_TOOLWINDOW) == 0;
 
             return flag;
         }
