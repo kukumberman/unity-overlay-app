@@ -48,6 +48,18 @@ public sealed class NativeWindowManagerWin32 : INativeWindowManager
             User32.GetWindowRect(window.Hwnd, out var nativeRect);
             window.Rect = nativeRect.ToUnityRect();
 
+            // Dima: use this for more accurate rect (but might return unexpected result)
+            // https://stackoverflow.com/questions/34139450/getwindowrect-returns-a-size-including-invisible-borders
+            // https://stackoverflow.com/questions/49002910/why-does-dwmgetwindowattribute-with-dwmwa-extended-frame-bounds-behave-unexpecte
+
+            //Dwmapi.DwmGetWindowAttribute(
+            //    window.Hwnd,
+            //    Dwmapi.DWMWA_EXTENDED_FRAME_BOUNDS,
+            //    out RECT frame,
+            //    16
+            //);
+
+
             s_Windows.Add(window);
         }
 
