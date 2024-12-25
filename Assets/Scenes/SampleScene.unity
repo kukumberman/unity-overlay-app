@@ -375,7 +375,7 @@ MonoBehaviour:
   _convertScreenToClient: 1
   _materialEditor: {fileID: 2100000, guid: 7871b732e4b3b6a4ab2f9cde1b14b3f2, type: 2}
   _materialDebug: {fileID: 2100000, guid: 7871b732e4b3b6a4ab2f9cde1b14b3f2, type: 2}
-  _materialRuntime: {fileID: 2100000, guid: cb79620a448880b4a9655fac18b16e61, type: 2}
+  _materialRuntime: {fileID: 2100000, guid: fc3e7c798f4dc5a4f9b1cbe93e261467, type: 2}
   _debugOriginTopLeft: {fileID: 442428473}
 --- !u!4 &245825468
 Transform:

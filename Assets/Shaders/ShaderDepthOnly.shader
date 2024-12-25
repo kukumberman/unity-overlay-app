@@ -1,5 +1,9 @@
 Shader "Custom/DepthOnly"
 {
+    Properties
+    {
+        [Toggle] _DepthWrite("Depth write", int) = 0
+    }
     SubShader
     {
         Tags
@@ -8,7 +12,7 @@ Shader "Custom/DepthOnly"
         }
 
         ColorMask 0
-        ZWrite On
+        ZWrite [_DepthWrite]
 
         Pass
         {
