@@ -2683,6 +2683,7 @@ MonoBehaviour:
   _hands:
   - {fileID: 328458207}
   - {fileID: 516902139}
+  _tweenTransitionDuration: 0.2
 --- !u!1 &2110404978
 GameObject:
   m_ObjectHideFlags: 0

@@ -33,13 +33,19 @@ public class InteractiveHandsManager : MonoBehaviour
     [SerializeField]
     private InteractiveHandComponent[] _hands;
 
+    [SerializeField]
+    private float _tweenTransitionDuration;
+
     private Vector3 _origin;
+
+    public float TweenTransitionDuration => _tweenTransitionDuration;
 
     private void Start()
     {
         foreach (var hand in _hands)
         {
             hand.SetOwner(this);
+            hand.Initialize();
         }
     }
 
