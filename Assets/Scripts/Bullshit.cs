@@ -139,8 +139,14 @@ public class Bullshit : MonoBehaviour
         var worldTopLeft = _camera.ScreenToWorldPoint(screenTopLeft);
         var worldBottomRight = _camera.ScreenToWorldPoint(screenBottomRight);
 
+        var min = worldTopLeft;
+        min.y = worldBottomRight.y;
+
+        var max = worldBottomRight;
+        max.y = worldTopLeft.y;
+
         var bounds = new Bounds();
-        bounds.SetMinMax(worldTopLeft, worldBottomRight);
+        bounds.SetMinMax(min, max);
 
         var position = bounds.center;
         position.z = 0;
