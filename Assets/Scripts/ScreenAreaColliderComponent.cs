@@ -15,6 +15,9 @@ public class ScreenAreaColliderComponent : MonoBehaviour
     [SerializeField]
     private bool _useSafeArea;
 
+    [SerializeField]
+    private Transform _bottomArea;
+
     private Camera _camera;
 
     private Mesh _newMesh;
@@ -49,6 +52,7 @@ public class ScreenAreaColliderComponent : MonoBehaviour
     private void ScreenUtility_OnScreenResolutionChanged()
     {
         UpdateValues();
+        UpdateBottomArea();
     }
 
     private void CreateMesh()
@@ -89,5 +93,28 @@ public class ScreenAreaColliderComponent : MonoBehaviour
 
         _positionOrigin.position = position;
         _scaleOrigin.localScale = scale;
+    }
+
+    private void UpdateBottomArea()
+    {
+        var display = Screen.mainWindowDisplayInfo;
+        float workAreaheight = display.workArea.height;
+        float displayHeight = display.height;
+        float upperBound = 1f - workAreaheight / displayHeight;
+
+        var bottomLeft = _camera.ViewportToWorldPoint(new Vector2(0, 0));
+        var topRight = _camera.ViewportToWorldPoint(new Vector2(1, upperBound));
+
+        var bounds = new Bounds();
+        bounds.SetMinMax(bottomLeft, topRight);
+
+        var position = bounds.center;
+        position.z = 0;
+
+        var scale = bounds.size;
+        scale.z = 1;
+
+        _bottomArea.position = position;
+        _bottomArea.localScale = scale;
     }
 }
