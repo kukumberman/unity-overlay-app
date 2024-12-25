@@ -103,10 +103,12 @@ public static class User32
     public const int WS_EX_LAYERED = 0x80000;
     public const int WS_EX_TRANSPARENT = 0x20;
     public const int WS_EX_TOOLWINDOW = 0x80;
+    public const int WS_EX_TOPMOST = 0x8;
 
     public const int WS_DISABLED = 0x08000000;
 
     public const int HWND_TOPMOST = -1;
+    public const int HWND_NOTOPMOST = -2;
 
     public const int WH_GETMESSAGE = 3;
 

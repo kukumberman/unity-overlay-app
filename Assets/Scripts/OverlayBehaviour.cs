@@ -18,17 +18,15 @@ public class OverlayBehaviour : MonoBehaviour
     [SerializeField]
     private Texture2D _trayIconTexture;
 
-    private Overlay _overlay;
+    private IOverlay _overlay;
     private Tray _tray;
     private ExternalDragAndDrop _dragAndDrop;
 
     private PointerEventData _pointerEventData = null;
     private readonly List<RaycastResult> _resultAppendList = new();
 
-    private IntPtr hWnd = IntPtr.Zero;
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
-    public static void Foo()
+    public static void RunBeforeSplashScreen()
     {
         Debug.Log("BeforeSplashScreen");
 
@@ -60,30 +58,22 @@ public class OverlayBehaviour : MonoBehaviour
     {
         if (!Application.isEditor)
         {
-            Change();
+#if UNITY_STANDALONE_WIN
+            SetupAsWin32();
+#endif
         }
 
         _pointerEventData = new PointerEventData(null);
     }
 
-    private void Change()
+    private void SetupAsWin32()
     {
-        hWnd = User32.GetActiveWindow();
+        var hWnd = User32.FindWindow("UnityWndClass", Application.productName);
 
-        var margins = new MARGINS { cxLeftWidth = -1 };
-        Dwmapi.DwmExtendFrameIntoClientArea(hWnd, ref margins);
-
-        var exStyle = User32.GetWindowLong(hWnd, User32.GWL_EXSTYLE);
-        exStyle |= User32.WS_EX_LAYERED;
-        exStyle |= User32.WS_EX_TRANSPARENT;
-
-        User32.SetWindowLong(hWnd, User32.GWL_EXSTYLE, exStyle);
-
-        User32.SetWindowPos(hWnd, new IntPtr(User32.HWND_TOPMOST), 0, 0, 0, 0, 0);
-
-        _overlay = new Overlay(hWnd);
-
-        //_overlay.VisibleInTaskbar(false);
+        _overlay = new OverlayWin32(hWnd);
+        _overlay.IsTopmost = true;
+        _overlay.IsTransparent = true;
+        _overlay.IsVisibleInTaskbar = false;
 
         TrayItems.ExitButton.Click += ExitButton_Click;
         TrayItems.Checkbox.CheckedChanged += Checkbox_CheckedChanged;
@@ -98,7 +88,7 @@ public class OverlayBehaviour : MonoBehaviour
 
         PrintHWND(hWnd);
 
-        DragDropVersion1.Initialize(hWnd);
+        //DragDropVersion1.Initialize(hWnd);
     }
 
     private void Checkbox_CheckedChanged(object sender, EventArgs e)
@@ -190,7 +180,7 @@ public class OverlayBehaviour : MonoBehaviour
 
         if (_overlay != null)
         {
-            _overlay.SetClickthrough(!hasInteraction);
+            _overlay.IsClickthrough = !hasInteraction;
         }
 
         ScreenUtility.ProcessUpdate();
