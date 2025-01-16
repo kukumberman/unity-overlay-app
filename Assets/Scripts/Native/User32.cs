@@ -12,6 +12,12 @@ public static class User32
     public static extern IntPtr GetForegroundWindow();
 
     [DllImport(DLL_NAME)]
+    public static extern bool GetWindowDisplayAffinity(IntPtr hWnd, out int pdwAffinity);
+
+    [DllImport(DLL_NAME)]
+    public static extern bool SetWindowDisplayAffinity(IntPtr hWnd, int dwAffinity);
+
+    [DllImport(DLL_NAME)]
     public static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
 
     [DllImport(DLL_NAME)]
@@ -111,6 +117,10 @@ public static class User32
     public const int HWND_NOTOPMOST = -2;
 
     public const int WH_GETMESSAGE = 3;
+
+    public const int WDA_NONE = 0;
+    public const int WDA_MONITOR = 0x1;
+    public const int WDA_EXCLUDEFROMCAPTURE = 0x11;
 
     public delegate IntPtr HOOKPROC(int code, IntPtr wParam, IntPtr lParam);
     public delegate bool WNDENUMPROC(IntPtr hwnd, IntPtr lParam);

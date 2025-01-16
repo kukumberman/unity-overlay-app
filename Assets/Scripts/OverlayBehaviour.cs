@@ -75,6 +75,7 @@ public class OverlayBehaviour : MonoBehaviour
         _overlay.IsTransparent = true;
         _overlay.IsVisibleInTaskbar = false;
 
+        TrayItems.ScreenshotButton.Click += ScreenshotButton_Click;
         TrayItems.ExitButton.Click += ExitButton_Click;
         TrayItems.Checkbox.CheckedChanged += Checkbox_CheckedChanged;
 
@@ -89,6 +90,13 @@ public class OverlayBehaviour : MonoBehaviour
         PrintHWND(hWnd);
 
         //DragDropVersion1.Initialize(hWnd);
+    }
+
+    private void ScreenshotButton_Click(object sender, EventArgs e)
+    {
+        var exclude = TrayItems.CheckboxExcludeFromCapture.Checked;
+
+        CustomScreenCapture.MakeScreenshot(exclude);
     }
 
     private void Checkbox_CheckedChanged(object sender, EventArgs e)

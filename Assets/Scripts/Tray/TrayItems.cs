@@ -2,6 +2,17 @@ using System.Windows.Forms;
 
 public static class TrayItems
 {
+    public static ToolStripMenuItem CheckboxExcludeFromCapture = new ToolStripMenuItem()
+    {
+        Text = "Exclude from capture",
+        CheckOnClick = true,
+    };
+
+    public static ToolStripMenuItem ScreenshotButton = new ToolStripMenuItem()
+    {
+        Text = "Make screenshot",
+    };
+
     public static ToolStripMenuItem Checkbox = new ToolStripMenuItem()
     {
         Text = "Checkbox",
@@ -12,6 +23,9 @@ public static class TrayItems
 
     public static readonly ToolStripItem[] Collection = new[]
     {
+        ScreenshotButton,
+        CheckboxExcludeFromCapture,
+        CreateSeparator(),
         Checkbox,
         CreateSeparator(),
         ExitButton
