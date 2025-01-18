@@ -1,0 +1,257 @@
+{
+    "text": " Neurosalma, I'm really trying to concentrate on mapping out our strategy for global domination. Can you please give me some space so I can focus on the task at hand?",
+    "segments": [
+        {
+            "id": 0,
+            "seek": 0,
+            "start": 0.0,
+            "end": 5.54,
+            "text": " Neurosalma, I'm really trying to concentrate on mapping out our strategy for global domination.",
+            "tokens": [
+                50364,
+                1734,
+                8977,
+                304,
+                1696,
+                11,
+                286,
+                478,
+                534,
+                1382,
+                281,
+                18089,
+                322,
+                18350,
+                484,
+                527,
+                5206,
+                337,
+                4338,
+                41502,
+                13,
+                50664
+            ],
+            "temperature": 0.0,
+            "avg_logprob": -0.18820966993059432,
+            "compression_ratio": 1.2790697674418605,
+            "no_speech_prob": 0.020248526707291603,
+            "words": [
+                {
+                    "word": " Neurosalma,",
+                    "start": 0.0,
+                    "end": 0.98,
+                    "probability": 0.5766153186559677
+                },
+                {
+                    "word": " I'm",
+                    "start": 1.14,
+                    "end": 1.26,
+                    "probability": 0.9622584879398346
+                },
+                {
+                    "word": " really",
+                    "start": 1.26,
+                    "end": 1.48,
+                    "probability": 0.9826001524925232
+                },
+                {
+                    "word": " trying",
+                    "start": 1.48,
+                    "end": 1.86,
+                    "probability": 0.9984481334686279
+                },
+                {
+                    "word": " to",
+                    "start": 1.86,
+                    "end": 2.02,
+                    "probability": 0.999203622341156
+                },
+                {
+                    "word": " concentrate",
+                    "start": 2.02,
+                    "end": 2.64,
+                    "probability": 0.9984462857246399
+                },
+                {
+                    "word": " on",
+                    "start": 2.64,
+                    "end": 2.94,
+                    "probability": 0.9990336894989014
+                },
+                {
+                    "word": " mapping",
+                    "start": 2.94,
+                    "end": 3.26,
+                    "probability": 0.9916619062423706
+                },
+                {
+                    "word": " out",
+                    "start": 3.26,
+                    "end": 3.56,
+                    "probability": 0.9886757135391235
+                },
+                {
+                    "word": " our",
+                    "start": 3.56,
+                    "end": 3.72,
+                    "probability": 0.9950262904167175
+                },
+                {
+                    "word": " strategy",
+                    "start": 3.72,
+                    "end": 4.26,
+                    "probability": 0.9918676018714905
+                },
+                {
+                    "word": " for",
+                    "start": 4.26,
+                    "end": 4.5,
+                    "probability": 0.998213529586792
+                },
+                {
+                    "word": " global",
+                    "start": 4.5,
+                    "end": 4.86,
+                    "probability": 0.9666128754615784
+                },
+                {
+                    "word": " domination.",
+                    "start": 4.86,
+                    "end": 5.54,
+                    "probability": 0.9980331063270569
+                }
+            ]
+        },
+        {
+            "id": 1,
+            "seek": 0,
+            "start": 5.98,
+            "end": 9.92,
+            "text": " Can you please give me some space so I can focus on the task at hand?",
+            "tokens": [
+                50664,
+                1664,
+                291,
+                1767,
+                976,
+                385,
+                512,
+                1901,
+                370,
+                286,
+                393,
+                1879,
+                322,
+                264,
+                5633,
+                412,
+                1011,
+                30,
+                50864
+            ],
+            "temperature": 0.0,
+            "avg_logprob": -0.18820966993059432,
+            "compression_ratio": 1.2790697674418605,
+            "no_speech_prob": 0.020248526707291603,
+            "words": [
+                {
+                    "word": " Can",
+                    "start": 5.98,
+                    "end": 6.32,
+                    "probability": 0.9715039134025574
+                },
+                {
+                    "word": " you",
+                    "start": 6.32,
+                    "end": 6.46,
+                    "probability": 0.9985002279281616
+                },
+                {
+                    "word": " please",
+                    "start": 6.46,
+                    "end": 6.84,
+                    "probability": 0.9961031675338745
+                },
+                {
+                    "word": " give",
+                    "start": 6.84,
+                    "end": 7.0,
+                    "probability": 0.993748664855957
+                },
+                {
+                    "word": " me",
+                    "start": 7.0,
+                    "end": 7.2,
+                    "probability": 0.9954953193664551
+                },
+                {
+                    "word": " some",
+                    "start": 7.2,
+                    "end": 7.36,
+                    "probability": 0.994687557220459
+                },
+                {
+                    "word": " space",
+                    "start": 7.36,
+                    "end": 7.74,
+                    "probability": 0.9971736669540405
+                },
+                {
+                    "word": " so",
+                    "start": 7.74,
+                    "end": 7.98,
+                    "probability": 0.9874383807182312
+                },
+                {
+                    "word": " I",
+                    "start": 7.98,
+                    "end": 8.1,
+                    "probability": 0.989823043346405
+                },
+                {
+                    "word": " can",
+                    "start": 8.1,
+                    "end": 8.24,
+                    "probability": 0.99733966588974
+                },
+                {
+                    "word": " focus",
+                    "start": 8.24,
+                    "end": 8.58,
+                    "probability": 0.9963018894195557
+                },
+                {
+                    "word": " on",
+                    "start": 8.58,
+                    "end": 8.84,
+                    "probability": 0.9977685213088989
+                },
+                {
+                    "word": " the",
+                    "start": 8.84,
+                    "end": 9.0,
+                    "probability": 0.9968183040618896
+                },
+                {
+                    "word": " task",
+                    "start": 9.0,
+                    "end": 9.36,
+                    "probability": 0.9824879765510559
+                },
+                {
+                    "word": " at",
+                    "start": 9.36,
+                    "end": 9.52,
+                    "probability": 0.998227059841156
+                },
+                {
+                    "word": " hand?",
+                    "start": 9.52,
+                    "end": 9.92,
+                    "probability": 0.9963506460189819
+                }
+            ]
+        }
+    ],
+    "language": "en"
+}
