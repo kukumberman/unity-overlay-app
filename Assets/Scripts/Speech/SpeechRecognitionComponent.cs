@@ -31,6 +31,9 @@ public class SpeechRecognitionComponent : MonoBehaviour
     [SerializeField]
     private float _loundessMinLevel;
 
+    [SerializeField]
+    private float _loudnessSleepDuration;
+
     [Header("Plotting")]
     [SerializeField]
     private int _timesPerSecond = 5;
@@ -45,7 +48,13 @@ public class SpeechRecognitionComponent : MonoBehaviour
     [SerializeField]
     private int _microphoneIndex = 0;
 
+    [SerializeField]
+    private int _microphoneLengthSec = 60;
+
     [Header("Speech")]
+    [SerializeField]
+    private bool _useRecognizer = false;
+
     [SerializeField]
     private ConfidenceLevel _confidenceLevel;
 
@@ -57,6 +66,11 @@ public class SpeechRecognitionComponent : MonoBehaviour
     private readonly float[] _valemSamples = new float[64];
 
     private float _loudness = 0;
+    private float _sleepTime = 0;
+    private bool _isSleeping = true;
+    private float _voiceStartAtRelativeTime = 0;
+    private float _voiceStartAtAbsoluteTime = 0;
+    private float _voiceDuration = 0;
 
     private string _currentMicrophone = null;
     private AudioClip _microphoneAudioClip;
@@ -87,7 +101,10 @@ public class SpeechRecognitionComponent : MonoBehaviour
 
         CreateInitialPositions();
 
-        _keywordRecognizer = new KeywordRecognizer(_keywords, _confidenceLevel);
+        if (_useRecognizer)
+        {
+            _keywordRecognizer = new KeywordRecognizer(_keywords, _confidenceLevel);
+        }
     }
 
     private void OnEnable()
@@ -103,14 +120,12 @@ public class SpeechRecognitionComponent : MonoBehaviour
             StartMicrophone();
         }
 
-        _keywordRecognizer.Start();
-        _keywordRecognizer.OnPhraseRecognized += KeywordRecognizer_OnPhraseRecognized;
+        StartRecognizer();
     }
 
     private void OnDisable()
     {
-        _keywordRecognizer.OnPhraseRecognized -= KeywordRecognizer_OnPhraseRecognized;
-        _keywordRecognizer.Stop();
+        StopRecognizer();
 
         StopMicrophone();
 
@@ -134,18 +149,9 @@ public class SpeechRecognitionComponent : MonoBehaviour
             _loudness = 0;
         }
 
+        ProcessLoudness();
+
         UpdatePositionsIfNeeded();
-
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            var newClip = AudioUtility.TrimAudioClip(_activeAudioSource.clip, 0, 10);
-
-            var path = Path.Combine(Application.dataPath, "..", "Recordings", "test.wav");
-            SavWav.Save(path, newClip);
-
-            Destroy(newClip);
-            Debug.Log(path);
-        }
     }
 
     private void KeywordRecognizer_OnPhraseRecognized(PhraseRecognizedEventArgs args)
@@ -159,7 +165,7 @@ public class SpeechRecognitionComponent : MonoBehaviour
         _microphoneAudioClip = Microphone.Start(
             _currentMicrophone,
             true,
-            60,
+            _microphoneLengthSec,
             AudioSettings.outputSampleRate
         );
 
@@ -173,6 +179,90 @@ public class SpeechRecognitionComponent : MonoBehaviour
         {
             Microphone.End(_currentMicrophone);
         }
+    }
+
+    private void StartRecognizer()
+    {
+        if (_keywordRecognizer == null)
+        {
+            return;
+        }
+
+        _keywordRecognizer.Start();
+        _keywordRecognizer.OnPhraseRecognized += KeywordRecognizer_OnPhraseRecognized;
+    }
+
+    private void StopRecognizer()
+    {
+        if (_keywordRecognizer == null)
+        {
+            return;
+        }
+
+        _keywordRecognizer.OnPhraseRecognized -= KeywordRecognizer_OnPhraseRecognized;
+        _keywordRecognizer.Stop();
+    }
+
+    private void ProcessLoudness()
+    {
+        var currentState = _isSleeping;
+
+        if (_loudness == 0)
+        {
+            _sleepTime += Time.deltaTime;
+        }
+        else
+        {
+            _sleepTime = 0;
+            _isSleeping = false;
+        }
+
+        if (_sleepTime >= _loudnessSleepDuration)
+        {
+            _isSleeping = true;
+        }
+
+        if (currentState != _isSleeping)
+        {
+            if (_isSleeping)
+            {
+                OnVoiceEnd();
+            }
+            else
+            {
+                OnVoiceBegin();
+            }
+        }
+    }
+
+    private void OnVoiceBegin()
+    {
+        Debug.Log("OnVoiceBegin");
+        _voiceStartAtRelativeTime = _activeAudioSource.time;
+        _voiceStartAtAbsoluteTime = Time.unscaledTime;
+    }
+
+    private void OnVoiceEnd()
+    {
+        Debug.Log("OnVoiceEnd");
+
+        _voiceDuration = Time.unscaledTime - _voiceStartAtAbsoluteTime;
+
+        var clipLength = _activeAudioSource.clip.length;
+
+        if (_voiceDuration > clipLength)
+        {
+            Debug.LogError("VOICE OVERLAP CASE 1, NO WAY TO HANDLE");
+            return;
+        }
+
+        if (_activeAudioSource.time + _voiceDuration > clipLength)
+        {
+            Debug.LogError("VOICE OVERLAP CASE 2");
+            return;
+        }
+
+        UploadClip();
     }
 
     private void CreateInitialPositions()
@@ -277,5 +367,29 @@ public class SpeechRecognitionComponent : MonoBehaviour
         }
 
         return total / length;
+    }
+
+    private async void UploadClip()
+    {
+        var newClip = AudioUtility.TrimAudioClip(
+            _activeAudioSource.clip,
+            _voiceStartAtRelativeTime,
+            _voiceDuration
+        );
+
+        var path = Path.Combine(Application.dataPath, "..", "Recordings", "test.wav");
+        path = Path.GetFullPath(path);
+
+        SavWav.Save(path, newClip);
+
+        Destroy(newClip);
+        Debug.Log(path);
+
+        var server = FindObjectOfType<ServerManager>();
+        if (server != null)
+        {
+            var data = await server.SpeechToText(path, false);
+            Debug.LogFormat("STT ({0} ms) - '{1}'", data.elapsedTime, data.result.text);
+        }
     }
 }

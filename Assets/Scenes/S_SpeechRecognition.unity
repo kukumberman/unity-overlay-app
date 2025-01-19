@@ -239,12 +239,12 @@ GameObject:
   - component: {fileID: 682514287}
   - component: {fileID: 682514284}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: '[SpeechRecognitionComponent]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!82 &682514284
 AudioSource:
   m_ObjectHideFlags: 0
@@ -259,7 +259,7 @@ AudioSource:
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -359,10 +359,13 @@ MonoBehaviour:
   _loudnessMultiplier: 10
   _useLoudnessMinFilter: 1
   _loundessMinLevel: 0.1
+  _loudnessSleepDuration: 2
   _timesPerSecond: 30
   _positionsCount: 128
-  _useMicrophone: 0
-  _microphoneIndex: 1
+  _useMicrophone: 1
+  _microphoneIndex: 0
+  _microphoneLengthSec: 60
+  _useRecognizer: 0
   _confidenceLevel: 2
   _keywords:
   - forward
@@ -519,7 +522,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _audioSource: {fileID: 1693649042}
   _dynamicText: {fileID: 1254390136}
-  _playDemoOnAwake: 1
+  _setFullToSTT: 0
+  _playDemoOnAwake: 0
   _demoClip: {fileID: 8300000, guid: 03229f9b208b038458f1acb64d448317, type: 3}
   _demoTextJsonAsset: {fileID: 4900000, guid: 10f11071105b89544be26ff5ff4fa56d, type: 3}
   _useLogging: 0
@@ -1136,6 +1140,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1852948980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1852948982}
+  - component: {fileID: 1852948981}
+  m_Layer: 0
+  m_Name: '[ServerManager]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1852948981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852948980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd50ee754b4177248aeeac075a5a1eff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _baseUrl: http://127.0.0.1:8000/
+--- !u!4 &1852948982
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852948980}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2074169913
 GameObject:
   m_ObjectHideFlags: 0
@@ -1281,3 +1330,4 @@ SceneRoots:
   - {fileID: 307543454}
   - {fileID: 1514405438}
   - {fileID: 1254390135}
+  - {fileID: 1852948982}

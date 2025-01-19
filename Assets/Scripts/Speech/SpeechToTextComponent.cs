@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Linq;
-using Newtonsoft.Json;
 using UnityEngine;
 
 public class SpeechToTextComponent : MonoBehaviour
@@ -10,6 +9,9 @@ public class SpeechToTextComponent : MonoBehaviour
 
     [SerializeField]
     private SpeechDynamicTextBehaviour _dynamicText;
+
+    [SerializeField]
+    private bool _setFullToSTT = false;
 
     [Header("Demo")]
     [SerializeField]
@@ -55,7 +57,8 @@ public class SpeechToTextComponent : MonoBehaviour
         }
 
         var json = _demoTextJsonAsset.text;
-        var stt = JsonConvert.DeserializeObject<WhisperTranscribeResult>(json);
+
+        var stt = MyJsonWrapper.DeserializeJson<WhisperTranscribeResult>(json);
         Play(_demoClip, stt);
     }
 
@@ -75,7 +78,11 @@ public class SpeechToTextComponent : MonoBehaviour
     private IEnumerator MyCoroutine(WhisperTranscribeResult stt)
     {
         _dynamicText.ClearText();
-        _dynamicText.SetFullText(stt.text);
+
+        if (_setFullToSTT)
+        {
+            _dynamicText.SetFullText(stt.text);
+        }
 
         var words = stt.segments.SelectMany(x => x.words).ToArray();
 
@@ -115,6 +122,7 @@ public class SpeechToTextComponent : MonoBehaviour
 public class SpeechToTextRequest
 {
     public string audioFilePath;
+    public bool wordTimestamps;
 }
 
 public class SpeechToTextResponse

@@ -7,12 +7,14 @@ public class SpeechDynamicTextBehaviour : MonoBehaviour
 {
     private const string WordAppendFormat = "<link={0}>{1}</link>";
 
+    [Header("Components")]
     [SerializeField]
     private Text _textFull;
 
     [SerializeField]
     private Text _textChunked;
 
+    [Header("Effect")]
     [SerializeField]
     private bool _useEffect;
 
