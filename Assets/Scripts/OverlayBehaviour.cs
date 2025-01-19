@@ -22,8 +22,7 @@ public class OverlayBehaviour : MonoBehaviour
     private Tray _tray;
     private ExternalDragAndDrop _dragAndDrop;
 
-    private PointerEventData _pointerEventData = null;
-    private readonly List<RaycastResult> _resultAppendList = new();
+    private IUnityOverlayRaycaster[] _interactors = Array.Empty<IUnityOverlayRaycaster>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
     public static void RunBeforeSplashScreen()
@@ -56,14 +55,14 @@ public class OverlayBehaviour : MonoBehaviour
 
     private void Start()
     {
+        _interactors = GetComponents<IUnityOverlayRaycaster>();
+
         if (!Application.isEditor)
         {
 #if UNITY_STANDALONE_WIN
             SetupAsWin32();
 #endif
         }
-
-        _pointerEventData = new PointerEventData(null);
     }
 
     private void SetupAsWin32()
@@ -165,21 +164,7 @@ public class OverlayBehaviour : MonoBehaviour
             }
         }
 
-        // Dima: always returns false if app is not focused
-        // because of UnityEngine.EventSystems.StandaloneInputModule.ShouldIgnoreEventsOnNoFocus
-
-        var hasInteraction = EventSystem.current.IsPointerOverGameObject();
-
-        if (_pointerEventData != null)
-        {
-            _pointerEventData.position = Input.mousePosition;
-
-            _resultAppendList.Clear();
-
-            EventSystem.current.RaycastAll(_pointerEventData, _resultAppendList);
-
-            hasInteraction = _resultAppendList.Count > 0;
-        }
+        var hasInteraction = HasInteraction();
 
         if (_txt != null)
         {
@@ -228,5 +213,29 @@ public class OverlayBehaviour : MonoBehaviour
         {
             ScreenUtility.AdjustWorkingArea(_safeArea);
         }
+    }
+
+    private bool HasInteraction()
+    {
+        var mousePosition = Input.mousePosition;
+
+        var value = false;
+
+        for (int i = 0; i < _interactors.Length; i++)
+        {
+            var item = _interactors[i];
+
+            if (!item.IsActive())
+            {
+                continue;
+            }
+
+            if (item.Raycast(mousePosition))
+            {
+                return true;
+            }
+        }
+
+        return value;
     }
 }
