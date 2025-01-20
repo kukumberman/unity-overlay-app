@@ -18,11 +18,29 @@ public class OverlayBehaviour : MonoBehaviour
     [SerializeField]
     private Texture2D _trayIconTexture;
 
+    [SerializeField]
+    private bool _autoRaycast;
+
+    [SerializeField]
+    private bool _hasInteraction;
+
     private IOverlay _overlay;
     private Tray _tray;
     private ExternalDragAndDrop _dragAndDrop;
 
     private IUnityOverlayRaycaster[] _interactors = Array.Empty<IUnityOverlayRaycaster>();
+
+    public bool AutoRaycastInteraction
+    {
+        get => _autoRaycast;
+        set => _autoRaycast = value;
+    }
+
+    public bool HasInteraction
+    {
+        get => _hasInteraction;
+        set => _hasInteraction = value;
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
     public static void RunBeforeSplashScreen()
@@ -164,16 +182,19 @@ public class OverlayBehaviour : MonoBehaviour
             }
         }
 
-        var hasInteraction = HasInteraction();
+        if (_autoRaycast)
+        {
+            _hasInteraction = CheckIfHasInteraction();
+        }
 
         if (_txt != null)
         {
-            _txt.text = $"{Time.frameCount} {hasInteraction}";
+            _txt.text = $"{Time.frameCount} {_hasInteraction}";
         }
 
         if (_overlay != null)
         {
-            _overlay.IsClickthrough = !hasInteraction;
+            _overlay.IsClickthrough = !_hasInteraction;
         }
 
         ScreenUtility.ProcessUpdate();
@@ -215,7 +236,7 @@ public class OverlayBehaviour : MonoBehaviour
         }
     }
 
-    private bool HasInteraction()
+    private bool CheckIfHasInteraction()
     {
         var mousePosition = Input.mousePosition;
 
