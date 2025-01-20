@@ -1,4 +1,3 @@
-using System.IO;
 using UnityEngine;
 using UnityEngine.Windows.Speech;
 
@@ -13,6 +12,9 @@ using UnityEngine.Windows.Speech;
 
 public class SpeechRecognitionComponent : MonoBehaviour
 {
+    [SerializeField]
+    private ChatManager _chatManager;
+
     [SerializeField]
     private AudioSource _audioSource;
 
@@ -50,6 +52,9 @@ public class SpeechRecognitionComponent : MonoBehaviour
 
     [SerializeField]
     private int _microphoneLengthSec = 60;
+
+    [SerializeField]
+    private float _microphoneStartOffsetSec = 0;
 
     [Header("Speech")]
     [SerializeField]
@@ -240,6 +245,15 @@ public class SpeechRecognitionComponent : MonoBehaviour
         Debug.Log("OnVoiceBegin");
         _voiceStartAtRelativeTime = _activeAudioSource.time;
         _voiceStartAtAbsoluteTime = Time.unscaledTime;
+
+        _voiceStartAtRelativeTime = Mathf.Max(
+            0,
+            _voiceStartAtRelativeTime + _microphoneStartOffsetSec
+        );
+        _voiceStartAtAbsoluteTime = Mathf.Max(
+            0,
+            _voiceStartAtAbsoluteTime + _microphoneStartOffsetSec
+        );
     }
 
     private void OnVoiceEnd()
@@ -377,19 +391,9 @@ public class SpeechRecognitionComponent : MonoBehaviour
             _voiceDuration
         );
 
-        var path = Path.Combine(Application.dataPath, "..", "Recordings", "test.wav");
-        path = Path.GetFullPath(path);
-
-        SavWav.Save(path, newClip);
-
-        Destroy(newClip);
-        Debug.Log(path);
-
-        var server = FindObjectOfType<ServerManager>();
-        if (server != null)
+        if (_chatManager != null)
         {
-            var data = await server.SpeechToText(path, false);
-            Debug.LogFormat("STT ({0} ms) - '{1}'", data.elapsedTime, data.result.text);
+            await _chatManager.DoChatWithAudio(newClip);
         }
     }
 }

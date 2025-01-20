@@ -18,6 +18,9 @@ public class SpeechToTextComponent : MonoBehaviour
     private bool _playDemoOnAwake;
 
     [SerializeField]
+    private KeyCode _demoKeycode = KeyCode.F1;
+
+    [SerializeField]
     private AudioClip _demoClip;
 
     [SerializeField]
@@ -41,7 +44,7 @@ public class SpeechToTextComponent : MonoBehaviour
     private void Update()
     {
 #if UNITY_EDITOR
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(_demoKeycode))
         {
             PlayDemo();
         }
@@ -121,13 +124,14 @@ public class SpeechToTextComponent : MonoBehaviour
 
 public class SpeechToTextRequest
 {
-    public string audioFilePath;
-    public bool wordTimestamps;
+    public string audio_file_path;
+    public bool word_timestamps;
+    public string language;
 }
 
 public class SpeechToTextResponse
 {
-    public float elapsedTime;
+    public float elapsed_time;
     public WhisperTranscribeResult result;
 }
 

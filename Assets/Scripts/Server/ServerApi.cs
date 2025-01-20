@@ -1,43 +1,23 @@
-﻿using System.IO;
+﻿using System;
 using Cysharp.Threading.Tasks;
-using UnityEngine;
-using UnityEngine.Networking;
 
 public class ServerApi
 {
     private readonly string _baseUrl;
+    private readonly Uri _baseUri;
 
     public ServerApi(string baseUrl)
     {
         _baseUrl = baseUrl;
+        _baseUri = new Uri(_baseUrl);
     }
 
     public async UniTask<SpeechToTextResponse> SpeechToTextAsync(SpeechToTextRequest body)
     {
-        var url = Path.Combine(_baseUrl, "stt/cpu");
+        var uri = new Uri(_baseUri, "stt/cpu");
 
-        var jsonBody = MyJsonWrapper.SerializeToSnakeCase(body);
+        var response = await HttpUtility.Post<SpeechToTextRequest, SpeechToTextResponse>(uri, body);
 
-        using var request = UnityWebRequest.Post(url, jsonBody, "application/json");
-
-        try
-        {
-            await request.SendWebRequest();
-        }
-        catch (UnityWebRequestException ex)
-        {
-            Debug.LogException(ex);
-        }
-
-        if (request.result == UnityWebRequest.Result.Success)
-        {
-            var json = request.downloadHandler.text;
-
-            var data = MyJsonWrapper.DeserializeFromSnakeCase<SpeechToTextResponse>(json);
-
-            return data;
-        }
-
-        return null;
+        return response;
     }
 }
