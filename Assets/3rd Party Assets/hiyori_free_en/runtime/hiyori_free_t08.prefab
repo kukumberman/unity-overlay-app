@@ -1334,6 +1334,7 @@ GameObject:
   - component: {fileID: 4886808077486204256}
   - component: {fileID: 4161953518778418885}
   - component: {fileID: 7642658711049682333}
+  - component: {fileID: 7525151906380751214}
   m_Layer: 0
   m_Name: ParamAngleX
   m_TagString: Untagged
@@ -1384,6 +1385,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Angle X
   DisplayName: 
+--- !u!114 &7525151906380751214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762652750583094106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c253e62b97ba834bac8dd1c531f2b8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Axis: 0
+  Factor: 30
 --- !u!1 &860352176631162679
 GameObject:
   m_ObjectHideFlags: 0
@@ -4192,6 +4207,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Move Side Up Ribbon
   DisplayName: 
+--- !u!1 &2549308949849192096
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5685696861580358197}
+  m_Layer: 0
+  m_Name: LookAt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5685696861580358197
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2549308949849192096}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9202405629103568578}
+  - {fileID: 2177258324504165123}
+  m_Father: {fileID: 338346971149160884}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2674730875251924528
 GameObject:
   m_ObjectHideFlags: 0
@@ -7638,6 +7686,7 @@ GameObject:
   - component: {fileID: 4143436999704863254}
   - component: {fileID: 6393244443017645859}
   - component: {fileID: 1079491567201436359}
+  - component: {fileID: 473598465765619933}
   m_Layer: 0
   m_Name: ParamEyeBallY
   m_TagString: Untagged
@@ -7688,6 +7737,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Eyeball Y
   DisplayName: 
+--- !u!114 &473598465765619933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4512130401791894020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c253e62b97ba834bac8dd1c531f2b8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Axis: 1
+  Factor: 1
 --- !u!1 &4558628511718902479
 GameObject:
   m_ObjectHideFlags: 0
@@ -7988,6 +8051,7 @@ GameObject:
   - component: {fileID: 1291607202784671028}
   - component: {fileID: 2102339552505169772}
   - component: {fileID: 7453157082361597092}
+  - component: {fileID: 6858966426619681792}
   m_Layer: 0
   m_Name: hiyori_free_t08
   m_TagString: Untagged
@@ -8011,6 +8075,7 @@ Transform:
   - {fileID: 9146275871304166094}
   - {fileID: 4435068381270603690}
   - {fileID: 4295967010445879516}
+  - {fileID: 5685696861580358197}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &21773895050019202
@@ -8615,6 +8680,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a162b857e4416245819153f6e443839, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6858966426619681792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4641596272519226827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f73d28c5e3e468f4ead9ebd0ac07ef09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BlendMode: 0
+  _target: {fileID: 6723398290515271452}
+  Center: {fileID: 9202405629103568578}
+  Damping: 0.15
 --- !u!1 &4802661487467479628
 GameObject:
   m_ObjectHideFlags: 0
@@ -8900,6 +8981,7 @@ GameObject:
   - component: {fileID: 5089068499734071370}
   - component: {fileID: 1497841880037023475}
   - component: {fileID: 4841167549589786059}
+  - component: {fileID: 4503766381003017960}
   m_Layer: 0
   m_Name: ParamAngleY
   m_TagString: Untagged
@@ -8950,6 +9032,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Angle Y
   DisplayName: 
+--- !u!114 &4503766381003017960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4834171226403865623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c253e62b97ba834bac8dd1c531f2b8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Axis: 1
+  Factor: 30
 --- !u!1 &4840729797094251852
 GameObject:
   m_ObjectHideFlags: 0
@@ -10562,6 +10658,7 @@ GameObject:
   - component: {fileID: 1756407636357739552}
   - component: {fileID: 4159368228097104853}
   - component: {fileID: 2676814514309842926}
+  - component: {fileID: 8113057886349494675}
   m_Layer: 0
   m_Name: ParamEyeBallX
   m_TagString: Untagged
@@ -10612,6 +10709,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Eyeball X
   DisplayName: 
+--- !u!114 &8113057886349494675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6080457283104236739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c253e62b97ba834bac8dd1c531f2b8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Axis: 0
+  Factor: 1
 --- !u!1 &6180514950722316508
 GameObject:
   m_ObjectHideFlags: 0
@@ -11617,6 +11728,50 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Precision: 0
+--- !u!1 &6723398290515271452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2177258324504165123}
+  - component: {fileID: 562304262974250916}
+  m_Layer: 0
+  m_Name: Target
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2177258324504165123
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6723398290515271452}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5685696861580358197}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &562304262974250916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6723398290515271452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ddaae7cf31b83e4680e6b417b59f06a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6737882361142555972
 GameObject:
   m_ObjectHideFlags: 0
@@ -12855,6 +13010,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Core
   DisplayName: 
+--- !u!1 &7659179932144035622
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9202405629103568578}
+  m_Layer: 0
+  m_Name: Center
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9202405629103568578
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7659179932144035622}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.42, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5685696861580358197}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7743357181237117040
 GameObject:
   m_ObjectHideFlags: 0

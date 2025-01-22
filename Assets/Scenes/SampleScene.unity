@@ -555,6 +555,8 @@ MonoBehaviour:
   _maxScale: 15
   _scrollScale: 1
   _particleSystem: {fileID: 846443735}
+  _lookAtMouse: 1
+  _logEvents: 0
 --- !u!1 &245825466
 GameObject:
   m_ObjectHideFlags: 0

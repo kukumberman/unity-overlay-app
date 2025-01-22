@@ -1,5 +1,6 @@
 using System;
 using Live2D.Cubism.Core;
+using Live2D.Cubism.Framework.LookAt;
 using Live2D.Cubism.Framework.MouthMovement;
 using Live2D.Cubism.Framework.Raycasting;
 using UnityEngine;
@@ -27,11 +28,18 @@ public class InteractiveCharacterBehaviour : MonoBehaviour
     [SerializeField]
     private ParticleSystem _particleSystem;
 
+    [SerializeField]
+    private bool _lookAtMouse;
+
+    [SerializeField]
+    private bool _logEvents;
+
     private Transform _origin;
 
     private CubismModel _model;
     private CubismRaycaster _raycaster;
     private CubismRaycastHit[] _hitResults;
+    private CubismLookTargetBehaviour _lookTarget;
 
     private Camera _camera;
 
@@ -56,6 +64,12 @@ public class InteractiveCharacterBehaviour : MonoBehaviour
 
         _model = Instantiate(_prefab, _origin);
         _raycaster = _model.GetComponent<CubismRaycaster>();
+
+        if (_model.TryGetComponent<CubismLookController>(out var lookController))
+        {
+            var target = lookController.Target as GameObject;
+            _lookTarget = target.GetComponent<CubismLookTargetBehaviour>();
+        }
 
         var mouthInput = _model.GetComponent<CubismAudioMouthInput>();
         if (mouthInput != null)
@@ -95,9 +109,16 @@ public class InteractiveCharacterBehaviour : MonoBehaviour
             HandleScroll();
         }
 
+        var mouseWorldPosition = MouseWorldPosition();
+
         if (_raycast)
         {
-            _particleSystem.transform.position = MouseWorldPosition();
+            _particleSystem.transform.position = mouseWorldPosition;
+        }
+
+        if (_lookAtMouse && _lookTarget != null)
+        {
+            _lookTarget.transform.position = mouseWorldPosition;
         }
     }
 
@@ -144,7 +165,7 @@ public class InteractiveCharacterBehaviour : MonoBehaviour
 
     private void OnSelect()
     {
-        Debug.Log("OnSelect");
+        LogEvent("OnSelect");
 
         _overlayBehaviour.AutoRaycastInteraction = false;
         _overlayBehaviour.HasInteraction = true;
@@ -152,7 +173,7 @@ public class InteractiveCharacterBehaviour : MonoBehaviour
 
     private void OnDeselect()
     {
-        Debug.Log("OnDeselect");
+        LogEvent("OnDeselect");
 
         _overlayBehaviour.AutoRaycastInteraction = true;
         _overlayBehaviour.HasInteraction = false;
@@ -160,7 +181,7 @@ public class InteractiveCharacterBehaviour : MonoBehaviour
 
     private void BeginDrag()
     {
-        Debug.Log("BeginDrag");
+        LogEvent("BeginDrag");
 
         _isDragging = true;
 
@@ -170,7 +191,7 @@ public class InteractiveCharacterBehaviour : MonoBehaviour
 
     private void EndDrag()
     {
-        Debug.Log("EndDrag");
+        LogEvent("EndDrag");
 
         _isDragging = false;
     }
@@ -211,6 +232,14 @@ public class InteractiveCharacterBehaviour : MonoBehaviour
             var mouseWorldPosition = MouseWorldPosition();
             ScaleAround(_origin.gameObject, mouseWorldPosition, scale);
             _dragOffset = mouseWorldPosition - _origin.position;
+        }
+    }
+
+    private void LogEvent(string message)
+    {
+        if (_logEvents)
+        {
+            Debug.Log(message);
         }
     }
 
