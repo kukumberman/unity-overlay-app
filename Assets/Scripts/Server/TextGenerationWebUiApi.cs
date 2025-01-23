@@ -2,20 +2,16 @@ using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 
+[Serializable]
 public class TextGenerationWebUiApi
 {
-    private readonly string _baseUrl;
-    private readonly Uri _baseUri;
+    public string BaseUrl = "http://localhost:7860/";
 
-    public TextGenerationWebUiApi(string baseUrl)
-    {
-        _baseUrl = baseUrl;
-        _baseUri = new Uri(_baseUrl);
-    }
+    public TextGenerationWebUiApi() { }
 
     public async UniTask<ChatCompletionResponse> ChatCompletions(ChatCompletionRequest body)
     {
-        var uri = new Uri(_baseUri, "/v1/chat/completions");
+        var uri = new Uri(new Uri(BaseUrl), "/v1/chat/completions");
 
         var response = await HttpUtility.Post<ChatCompletionRequest, ChatCompletionResponse>(
             uri,

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Windows.Speech;
 
@@ -12,8 +13,7 @@ using UnityEngine.Windows.Speech;
 
 public class SpeechRecognitionComponent : MonoBehaviour
 {
-    [SerializeField]
-    private ChatManager _chatManager;
+    public event Action<AudioClip> OnAudioClipReady;
 
     [SerializeField]
     private AudioSource _audioSource;
@@ -383,7 +383,7 @@ public class SpeechRecognitionComponent : MonoBehaviour
         return total / length;
     }
 
-    private async void UploadClip()
+    private void UploadClip()
     {
         var newClip = AudioUtility.TrimAudioClip(
             _activeAudioSource.clip,
@@ -391,9 +391,6 @@ public class SpeechRecognitionComponent : MonoBehaviour
             _voiceDuration
         );
 
-        if (_chatManager != null)
-        {
-            await _chatManager.DoChatWithAudio(newClip);
-        }
+        OnAudioClipReady?.Invoke(newClip);
     }
 }

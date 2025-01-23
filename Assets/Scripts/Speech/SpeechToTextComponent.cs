@@ -10,9 +10,6 @@ public class SpeechToTextComponent : MonoBehaviour
     [SerializeField]
     private SpeechDynamicTextBehaviour _dynamicText;
 
-    [SerializeField]
-    private bool _setFullToSTT = false;
-
     [Header("Demo")]
     [SerializeField]
     private bool _playDemoOnAwake;
@@ -62,7 +59,23 @@ public class SpeechToTextComponent : MonoBehaviour
         var json = _demoTextJsonAsset.text;
 
         var stt = MyJsonWrapper.DeserializeJson<WhisperTranscribeResult>(json);
+
+        _dynamicText.ClearText();
+
+        SetPromptText(string.Empty);
+        SetResponseText(stt.text);
+
         Play(_demoClip, stt);
+    }
+
+    public void SetPromptText(string value)
+    {
+        _dynamicText.SetPromptText(value);
+    }
+
+    public void SetResponseText(string value)
+    {
+        _dynamicText.SetResponseText(value);
     }
 
     public void Play(AudioClip clip, WhisperTranscribeResult stt)
@@ -80,13 +93,6 @@ public class SpeechToTextComponent : MonoBehaviour
 
     private IEnumerator MyCoroutine(WhisperTranscribeResult stt)
     {
-        _dynamicText.ClearText();
-
-        if (_setFullToSTT)
-        {
-            _dynamicText.SetFullText(stt.text);
-        }
-
         var words = stt.segments.SelectMany(x => x.words).ToArray();
 
         float startedAt = Time.time;
@@ -120,6 +126,16 @@ public class SpeechToTextComponent : MonoBehaviour
 
         _dynamicText.ClearText();
     }
+}
+
+public class TextToSpeechRequest
+{
+    public string text;
+}
+
+public class TextToSpeechResponse
+{
+    public string audio_file_path;
 }
 
 public class SpeechToTextRequest

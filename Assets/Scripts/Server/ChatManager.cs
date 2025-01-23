@@ -3,11 +3,18 @@ using System.Collections.Generic;
 using System.IO;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Networking;
 
 public class ChatManager : MonoBehaviour
 {
     private const string ROLE_USER = "user";
     private const string ROLE_ASSISTANT = "assistant";
+
+    [SerializeField]
+    private SpeechRecognitionComponent _speechRecognition;
+
+    [SerializeField]
+    private SpeechToTextComponent _speechView;
 
     [SerializeField]
     private ServerManager _server;
@@ -25,6 +32,16 @@ public class ChatManager : MonoBehaviour
     private void Awake()
     {
         _cacheDirectory = Path.Combine(Application.persistentDataPath, "cache");
+    }
+
+    private void OnEnable()
+    {
+        _speechRecognition.OnAudioClipReady += Speech_OnAudioClipReady;
+    }
+
+    private void OnDisable()
+    {
+        _speechRecognition.OnAudioClipReady -= Speech_OnAudioClipReady;
     }
 
     public void ClearHistory()
@@ -53,6 +70,8 @@ public class ChatManager : MonoBehaviour
 
     public async UniTask DoChatWithText(string prompt)
     {
+        _speechView.SetPromptText(prompt);
+
         _chatHistory.Add(new ChatMessage { role = ROLE_USER, content = prompt });
 
         var body = new ChatCompletionRequest
@@ -76,9 +95,30 @@ public class ChatManager : MonoBehaviour
 
         Debug.LogFormat("[+] ChatResponse: {0}", message.content);
 
-        // todo: responseText to speech
+        _speechView.SetResponseText(message.content);
 
-        // todo: transcribe speech to text and display UI
+        var tts = await _server.TextToSpeech(message.content);
+
+        if (tts == null)
+        {
+            Debug.Log("[-] TextToSpeech");
+            return;
+        }
+
+        Debug.Log("[+] TextToSpeech");
+
+        var stt = await _server.SpeechToText(tts.audio_file_path, true);
+
+        if (stt == null)
+        {
+            Debug.Log("[-] SpeechToText");
+            return;
+        }
+
+        Debug.LogFormat("[+] SpeechToText: ({0} ms) - '{1}'", stt.elapsed_time, stt.result.text);
+
+        var audioClip = await DownloadAudioClip(tts.audio_file_path);
+        _speechView.Play(audioClip, stt.result);
     }
 
     private string SaveMicrophoneClip(AudioClip clip)
@@ -101,5 +141,21 @@ public class ChatManager : MonoBehaviour
         Destroy(clip);
 
         return path;
+    }
+
+    private static async UniTask<AudioClip> DownloadAudioClip(string url)
+    {
+        var www = UnityWebRequestMultimedia.GetAudioClip(url, AudioType.UNKNOWN);
+
+        await www.SendWebRequest();
+
+        var audioClip = DownloadHandlerAudioClip.GetContent(www);
+
+        return audioClip;
+    }
+
+    private async void Speech_OnAudioClipReady(AudioClip clip)
+    {
+        await DoChatWithAudio(clip);
     }
 }

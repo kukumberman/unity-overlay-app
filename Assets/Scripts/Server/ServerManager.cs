@@ -5,23 +5,14 @@ public class ServerManager : MonoBehaviour
 {
     [Header("Custom")]
     [SerializeField]
-    private string _baseUrl = "http://127.0.0.1:8000/";
+    private ServerApi _api;
 
     [SerializeField]
     private string _speechLanguage = "english";
 
     [Header("oobabooga/text-generation-webui (openai)")]
     [SerializeField]
-    private string _anotherBaseUrl = "http://localhost:7860/";
-
-    private ServerApi _api;
     private TextGenerationWebUiApi _anotherApi;
-
-    private void Awake()
-    {
-        _api = new ServerApi(_baseUrl);
-        _anotherApi = new TextGenerationWebUiApi(_anotherBaseUrl);
-    }
 
     public UniTask<SpeechToTextResponse> SpeechToText(string audioFilePath, bool wordTimestamps)
     {
@@ -38,6 +29,15 @@ public class ServerManager : MonoBehaviour
     public async UniTask<ChatCompletionResponse> ChatCompletion(ChatCompletionRequest body)
     {
         var response = await _anotherApi.ChatCompletions(body);
+
+        return response;
+    }
+
+    public async UniTask<TextToSpeechResponse> TextToSpeech(string text)
+    {
+        var body = new TextToSpeechRequest { text = text };
+
+        var response = await _api.TextToSpeechAsync(body);
 
         return response;
     }

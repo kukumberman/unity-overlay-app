@@ -9,10 +9,20 @@ public class SpeechDynamicTextBehaviour : MonoBehaviour
 
     [Header("Components")]
     [SerializeField]
-    private Text _textFull;
+    private Text _textPrompt;
+
+    [SerializeField]
+    private Text _textResponse;
 
     [SerializeField]
     private Text _textChunked;
+
+    [Header("Formatting")]
+    [SerializeField]
+    private string _strFormatPrompt = "{0}";
+
+    [SerializeField]
+    private string _strFormatResponse = "{0}";
 
     [Header("Effect")]
     [SerializeField]
@@ -32,7 +42,8 @@ public class SpeechDynamicTextBehaviour : MonoBehaviour
         _textEffect.StopManualTagEffects();
 
         _sb.Clear();
-        _textFull.text = string.Empty;
+        _textPrompt.text = string.Empty;
+        _textResponse.text = string.Empty;
 
         _textChunked.text = string.Empty;
 
@@ -40,11 +51,18 @@ public class SpeechDynamicTextBehaviour : MonoBehaviour
         _textChunked.textInfo.ClearAllMeshInfo();
     }
 
-    public void SetFullText(string value)
+    public void SetPromptText(string value)
     {
-        _textFull.text = value;
+        _textPrompt.text = string.Format(_strFormatPrompt, value);
 
-        RecalculateTextRect(_textFull);
+        RecalculateTextRect(_textPrompt);
+    }
+
+    public void SetResponseText(string value)
+    {
+        _textResponse.text = string.Format(_strFormatResponse, value);
+
+        RecalculateTextRect(_textResponse);
     }
 
     public void AppendWord(string value)
