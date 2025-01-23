@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class OverlayBehaviour : MonoBehaviour
 {
+    public event Action<List<string>> OnFilesDropped;
+
     [SerializeField]
     private Text _txt;
 
@@ -23,6 +24,9 @@ public class OverlayBehaviour : MonoBehaviour
 
     [SerializeField]
     private bool _hasInteraction;
+
+    [SerializeField]
+    private bool _useExternalFileDrop;
 
     private IOverlay _overlay;
     private Tray _tray;
@@ -96,13 +100,21 @@ public class OverlayBehaviour : MonoBehaviour
         TrayItems.ExitButton.Click += ExitButton_Click;
         TrayItems.Checkbox.CheckedChanged += Checkbox_CheckedChanged;
 
+        foreach (var item in TrayItems.Collection)
+        {
+            item.Click += TrayItems.HandleClick;
+        }
+
         _tray = new Tray(hWnd);
         _tray.InitTray(Application.productName, _trayIconTexture);
         _tray.SetupItems(TrayItems.Collection);
 
-        //_dragAndDrop = new ExternalDragAndDrop(hWnd);
-        //_dragAndDrop.InstallHook();
-        //_dragAndDrop.DragDrop += DragAndDrop_DragDrop;
+        if (_useExternalFileDrop)
+        {
+            _dragAndDrop = new ExternalDragAndDrop(hWnd);
+            _dragAndDrop.InstallHook();
+            _dragAndDrop.DragDrop += DragAndDrop_DragDrop;
+        }
 
         PrintHWND(hWnd);
 
@@ -135,6 +147,8 @@ public class OverlayBehaviour : MonoBehaviour
 
     private void DragAndDrop_DragDrop(List<string> files, POINT point)
     {
+        OnFilesDropped?.Invoke(files);
+
         var sb = new System.Text.StringBuilder();
 
         var fmt = "{0}: {1}";

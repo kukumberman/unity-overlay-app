@@ -123,6 +123,54 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &23623324
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 23623325}
+  - component: {fileID: 23623326}
+  m_Layer: 0
+  m_Name: '[FoodManager]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &23623325
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23623324}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 939933296}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &23623326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23623324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c209ff2bbdec4f489754e1318f6aab0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overlayBehaviour: {fileID: 2011589414}
+  _chatManager: {fileID: 0}
+  _foodCollection: {fileID: 11400000, guid: cc29d55911d1cd141aa54d61a3d912d4, type: 2}
+  _strFormatPrompt: Eat this virtual {0}
 --- !u!1 &55663554
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,12 +197,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 55663554}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 245825468}
+  m_Father: {fileID: 939933296}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &55663557
 MeshRenderer:
@@ -605,8 +653,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1561070137}
-  - {fileID: 55663555}
   - {fileID: 812992035}
   m_Father: {fileID: 939933296}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1985,7 +2031,10 @@ Transform:
   - {fileID: 273382025}
   - {fileID: 1248771015}
   - {fileID: 1168634108}
+  - {fileID: 1561070137}
+  - {fileID: 55663555}
   - {fileID: 245825468}
+  - {fileID: 23623325}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &940316202 stripped
@@ -2534,12 +2583,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1561070136}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 6, y: 6, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 245825468}
+  m_Father: {fileID: 939933296}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1561070138
 MeshCollider:
@@ -2558,7 +2607,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -2881,9 +2930,10 @@ MonoBehaviour:
   _txt: {fileID: 940316202}
   _txtDropFiles: {fileID: 727478501}
   _safeArea: {fileID: 1666095982}
-  _trayIconTexture: {fileID: 2800000, guid: 8258baf144892494bb7b7bbb0283787d, type: 3}
+  _trayIconTexture: {fileID: 2800000, guid: 23e30473ef79ed54d83faa42d4f84e57, type: 3}
   _autoRaycast: 1
   _hasInteraction: 0
+  _useExternalFileDrop: 1
 --- !u!4 &2011589415
 Transform:
   m_ObjectHideFlags: 0
